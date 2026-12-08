@@ -4,57 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64c9e058-894e-4d7a-8f31-e9f800d3b31e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/schedule-ai.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/application/chat_use_case.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/application/ports.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/application/tools.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/application/use_cases.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/config.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/domain/entities.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/infrastructure/database.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/infrastructure/memory.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/infrastructure/models.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/infrastructure/repositories.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/presentation/dependencies.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/presentation/routers/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/presentation/routers/chat.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/presentation/routers/lessons.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/presentation/schemas.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/pyproject.toml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/scripts/smoke_repo.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/seed.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/tests/test_domain.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/tests/test_tools.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/tests/test_use_cases.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/nginx.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/chat.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/client.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/lessons.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/app.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ChatPanel.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/DateSelector.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/GroupSelector.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/LessonCard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/LessonForm.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ScheduleView.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/main.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/types/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/vite.config.ts" afterDir="false" />
-    </list>
+    <list default="true" id="64c9e058-894e-4d7a-8f31-e9f800d3b31e" name="Changes" comment="init" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -155,9 +105,45 @@
       <option name="presentableId" value="Default" />
       <updated>1796714974690</updated>
     </task>
+    <task id="LOCAL-00001" summary="init">
+      <option name="closed" value="true" />
+      <created>1796723495092</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796723495092</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="init" />
+    <option name="LAST_COMMIT_MESSAGE" value="init" />
   </component>
 </project>
