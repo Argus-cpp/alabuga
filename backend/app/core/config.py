@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://user:pass@localhost:5432/schedule"
@@ -7,7 +7,10 @@ class Settings(BaseSettings):
     llm_model: str = "qwen2.5:7b"
     timezone: str = "Europe/Moscow"
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
 settings = Settings()
