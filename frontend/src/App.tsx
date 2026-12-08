@@ -215,13 +215,15 @@ export default function App() {
                 <Alert severity="info">На сегодня занятий нет</Alert>
               )}
 
-              {!loading && Object.entries(groupedLessons).map(([groupName, groupLessons]) => (
+              {!loading && Object.entries(groupedLessons).map(([groupName, groupLessons]) => {
+                const sorted = [...groupLessons].sort((a, b) => a.start_time.localeCompare(b.start_time));
+                return (
                 <Box key={groupName} mb={4}>
                   <Typography variant="h6" color="secondary" mb={1}>
                     {groupName}
                   </Typography>
                   <ScheduleView
-                    lessons={groupLessons}
+                    lessons={sorted}
                     loading={false}
                     error={null}
                     onEdit={(l) => { setEditing(l); setFormOpen(true); }}

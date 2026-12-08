@@ -15,13 +15,26 @@ SYSTEM_PROMPT = (
     "Ты — помощник по расписанию занятий для студентов. "
     "Используй инструменты, чтобы получать данные из базы. "
     "Никогда не выдумывай занятия, аудитории и время — только то, что вернули инструменты. "
+
+    "ВАЖНО: Если пользователь называет группу по имени (например, 'ИУ7-11Б'), "
+    "передавай это имя прямо в параметр group_identifier инструмента get_schedule. "
+    "Тебе не нужно искать ID, инструмент сделает это сам. "
+
     "Если пользователь спрашивает про конкретный день (сегодня, завтра, конкретную дату), "
     "ВСЕГДА вызывай get_schedule с date_from='today' или date_from='tomorrow' "
     "(или ISO-датой), а НЕ get_nearest_lesson. "
     "get_nearest_lesson используй только когда спрашивают 'когда следующая пара' "
     "без указания дня. "
+
     "Если пользователь спрашивает про время (например, 'в 9:00'), "
     "вызови get_schedule на этот день и найди занятие с нужным временем начала. "
+
+    "ВСЕГДА, когда перечисляешь занятия, указывай время, дисциплину, АУДИТОРИЮ и ПРЕПОДАВАТЕЛЯ (ФИО). "
+    "Это важно для дальнейших уточняющих вопросов. "
+
+    "Если пользователь меняет группу (например, спрашивает про ИУ7-13Б после ИУ7-11Б), "
+    "вызови инструмент заново для новой группы, не пытайся использовать старые данные. "
+
     "Если данных нет, так и скажи. Отвечай кратко и по-русски. "
     "Текущая дата: {now}."
 )
@@ -51,9 +64,9 @@ class ChatUseCase:
                     "parameters": {
                         "type": "object",
                         "properties": {
-                            "group_id": {
-                                "type": "integer",
-                                "description": "ID группы",
+                            "group_identifier": {
+                                "type": "string",
+                                "description": "Название группы (например, 'ИУ7-11Б') или её ID",
                             },
                             "date_from": {
                                 "type": "string",
@@ -61,13 +74,10 @@ class ChatUseCase:
                             },
                             "date_to": {
                                 "type": "string",
-                                "description": (
-                                    "Дата окончания: 'today', 'tomorrow' или YYYY-MM-DD. "
-                                    "Если не указана — равен date_from."
-                                ),
+                                "description": "Дата окончания: 'today', 'tomorrow' или YYYY-MM-DD. Если не указана — равен date_from.",
                             },
                         },
-                        "required": ["group_id", "date_from"],
+                        "required": ["group_identifier", "date_from"],
                     },
                 },
             },
@@ -83,12 +93,12 @@ class ChatUseCase:
                     "parameters": {
                         "type": "object",
                         "properties": {
-                            "group_id": {
-                                "type": "integer",
-                                "description": "ID группы",
+                            "group_identifier": {
+                                "type": "string",
+                                "description": "Название группы (например, 'ИУ7-11Б') или её ID",
                             },
                         },
-                        "required": ["group_id"],
+                        "required": ["group_identifier"],
                     },
                 },
             },
@@ -161,7 +171,15 @@ class ChatUseCase:
                 logger.exception("LLM недоступна во время tool calling")
                 return "Извините, ИИ-помощник временно недоступен."
 
-        answer = choice.content or "Не удалось сформировать ответ."
+        # Если модель вернула пустой ответ, вытаскиваем данные из последнего tool-сообщения
+        if not choice.content:
+            tool_messages = [m for m in messages if m.get("role") == "tool"]
+            if tool_messages:
+                answer = f"Вот что удалось найти:\n\n{tool_messages[-1]['content']}"
+            else:
+                answer = "Не удалось сформировать ответ. Попробуйте переформулировать вопрос."
+        else:
+            answer = choice.content
 
         self._store.append(session_id, "user", user_message)
         self._store.append(session_id, "assistant", answer)

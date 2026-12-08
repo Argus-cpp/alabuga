@@ -1,3 +1,5 @@
+from app.infrastructure.database import get_session
+from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -67,8 +69,9 @@ def get_dialog_store() -> InMemoryDialogStore:
 def get_schedule_tools(
     schedule_uc: GetScheduleUseCase = Depends(get_schedule_use_case),
     nearest_uc: GetNearestLessonUseCase = Depends(get_nearest_use_case),
+    session: AsyncSession = Depends(get_session),
 ) -> ScheduleTools:
-    return ScheduleTools(schedule_uc, nearest_uc)
+    return ScheduleTools(schedule_uc, nearest_uc, session)
 
 
 def get_chat_use_case(

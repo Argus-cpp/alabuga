@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.infrastructure.database import get_session
-from app.infrastructure.models import DisciplineModel, TeacherModel
+from app.infrastructure.models import DisciplineModel, TeacherModel, GroupModel
 
 router = APIRouter(prefix="/catalog", tags=["catalog"])
 
@@ -21,6 +21,11 @@ class DisciplineRead(BaseModel):
 class TeacherRead(BaseModel):
     id: int
     full_name: str
+    model_config = {"from_attributes": True}
+
+class GroupRead(BaseModel):
+    id: int
+    name: str
     model_config = {"from_attributes": True}
 
 @router.get("/disciplines", response_model=list[DisciplineRead])
@@ -69,3 +74,8 @@ async def delete_teacher(item_id: int, session: Annotated[AsyncSession, Depends(
         raise HTTPException(404, "Teacher not found")
     await session.delete(item)
     await session.commit()
+
+@router.get("/groups", response_model=list[GroupRead])
+async def get_groups(session: Annotated[AsyncSession, Depends(get_session)]):
+    result = await session.execute(select(GroupModel))
+    return result.scalars().all()
