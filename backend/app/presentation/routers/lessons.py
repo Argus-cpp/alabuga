@@ -38,9 +38,9 @@ def _to_http_error(exc: ValueError) -> HTTPException:
 
 @router.get("", response_model=ScheduleResponse)
 async def get_schedule(
-    group_id: int = Query(..., gt=0),
     date_from: date = Query(...),
     date_to: date = Query(...),
+    group_id: int | None = Query(None),  # <-- Сделали опциональным
     use_case: GetScheduleUseCase = Depends(get_schedule_use_case),
 ):
     try:

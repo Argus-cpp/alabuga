@@ -1,5 +1,7 @@
 from datetime import date, datetime
 from dataclasses import dataclass
+from app.infrastructure.models import DisciplineModel, TeacherModel
+from sqlalchemy import select
 
 from app.application.ports import LessonRepository
 from app.domain.entities import Lesson

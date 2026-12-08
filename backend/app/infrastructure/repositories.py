@@ -13,17 +13,16 @@ class SqlLessonRepository(LessonRepository):
         self._session = session
 
     async def get_by_group_and_date_range(
-        self, group_id: int, start: date, end: date
+            self, group_id: int | None, start: date, end: date
     ) -> list[Lesson]:
-        stmt = (
-            select(LessonModel)
-            .where(
-                LessonModel.group_id == group_id,
-                LessonModel.date >= start,
-                LessonModel.date <= end,
-            )
-            .order_by(LessonModel.date, LessonModel.start_time)
+        stmt = select(LessonModel).where(
+            LessonModel.date >= start,
+            LessonModel.date <= end,
         )
+        if group_id is not None:
+            stmt = stmt.where(LessonModel.group_id == group_id)
+
+        stmt = stmt.order_by(LessonModel.date, LessonModel.start_time)
         result = await self._session.execute(stmt)
         return [self._to_entity(m) for m in result.scalars().all()]
 

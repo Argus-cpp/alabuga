@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   Box,
   Button,
-  Paper,
   Stack,
   TextField,
   Typography,
@@ -37,28 +36,31 @@ export function ChatPanel() {
   };
 
   return (
-    <Paper sx={{ p: 2, height: "100%", display: "flex", flexDirection: "column" }}>
-      <Typography variant="h6" gutterBottom>
-        ИИ-помощник
-      </Typography>
+    <Box sx={{ height: "100%", display: "flex", flexDirection: "column", p: 2 }}>
       <Box sx={{ flex: 1, overflowY: "auto", mb: 2 }}>
         <Stack spacing={1}>
+          {messages.length === 0 && (
+            <Typography variant="body2" color="text.secondary" textAlign="center" mt={4}>
+              Задайте вопрос о расписании
+            </Typography>
+          )}
           {messages.map((m, i) => (
             <Box
               key={i}
               sx={{
                 alignSelf: m.role === "user" ? "flex-end" : "flex-start",
-                bgcolor: m.role === "user" ? "primary.main" : "grey.200",
+                bgcolor: m.role === "user" ? "primary.main" : "grey.100",
                 color: m.role === "user" ? "primary.contrastText" : "text.primary",
-                p: 1,
-                borderRadius: 1,
+                p: 1.5,
+                borderRadius: 2,
                 maxWidth: "85%",
+                fontSize: 14,
               }}
             >
               {m.content}
             </Box>
           ))}
-          {loading && <Typography variant="caption">Печатает…</Typography>}
+          {loading && <Typography variant="caption" color="text.secondary">Печатает…</Typography>}
         </Stack>
       </Box>
       <Stack direction="row" spacing={1}>
@@ -74,6 +76,6 @@ export function ChatPanel() {
           Отправить
         </Button>
       </Stack>
-    </Paper>
+    </Box>
   );
 }

@@ -28,6 +28,9 @@ class LessonUpdate(LessonBase):
 
 class LessonRead(LessonBase):
     id: int
+    discipline_name: str | None = None
+    teacher_name: str | None = None
+    group_name: str | None = None
 
     model_config = {"from_attributes": True}
 

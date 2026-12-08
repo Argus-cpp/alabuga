@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.presentation.routers import chat, lessons
+from app.presentation.routers import chat, lessons, catalog
 
 app = FastAPI(title="Schedule AI")
 
@@ -9,3 +9,4 @@ async def root():
 
 app.include_router(lessons.router)
 app.include_router(chat.router)
+app.include_router(catalog.router)
