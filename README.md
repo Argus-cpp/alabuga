@@ -73,12 +73,17 @@
 
 1. Убедитесь, что в Windows установлены актуальные драйверы NVIDIA и **NVIDIA Container Toolkit** (обычно уже включен в Docker Desktop с поддержкой WSL 2).
 2. Откройте файл `docker-compose.yml`.
-3. Найдите сервис `ollama` и добавьте в него блок `deploy`:
+3. Найдите сервис `ollama` и замените на это:
 
 ```yaml
   ollama:
     image: ollama/ollama:latest
-    # ... (остальные настройки остаются)
+    container_name: schedule-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
     deploy:
       resources:
         reservations:
@@ -86,6 +91,12 @@
             - driver: nvidia
               count: all
               capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 ```
 
 4. Перезапустите контейнеры:
