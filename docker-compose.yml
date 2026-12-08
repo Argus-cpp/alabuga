@@ -48,7 +48,7 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_HOST: http://ollama:11434
-    entrypoint: ["ollama", "pull", "qwen2.5:7b"]
+    entrypoint: ["ollama", "pull", "qwen2.5:3b"]
     restart: "no"
 
   backend:
@@ -62,7 +62,7 @@ services:
       database_url: postgresql+asyncpg://user:pass@db:5432/schedule
       llm_api_key: ollama
       llm_base_url: http://ollama:11434/v1
-      llm_model: qwen2.5:7b
+      llm_model: qwen2.5:3b
       timezone: ${TIMEZONE:-Europe/Moscow}
     ports:
       - "8000:8000"
