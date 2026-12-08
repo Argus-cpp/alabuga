@@ -86,6 +86,29 @@
                 count: all
                 capabilities: [gpu]
 
+Финальный результат:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: schedule-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
 4. Перезапустите контейнеры:
 
     docker-compose up -d --build ollama
