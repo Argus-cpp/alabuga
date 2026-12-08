@@ -105,7 +105,7 @@
 
 5. Проверьте, что GPU задействован:
 
-    docker-compose logs ollama | grep -i "nvidia"
+    docker-compose logs ollama | Select-String "nvidia"
 
 В логах должно быть упоминание найденной видеокарты. После этого генерация ответов займет доли секунды.
 
