@@ -61,6 +61,7 @@ def make_tools(repo: FakeLessonRepository) -> ScheduleTools:
     return ScheduleTools(
         schedule_uc=GetScheduleUseCase(repository=repo),
         nearest_uc=GetNearestLessonUseCase(repository=repo),
+        session=None,  # <-- ДОБАВЛЕНО: заглушка для сессии БД, так как в тестах мы используем ID напрямую
     )
 
 
