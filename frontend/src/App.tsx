@@ -201,7 +201,7 @@ export default function App() {
             <Tab icon={<CalendarMonthIcon />} iconPosition="start" label="Неделя" />
           </Tabs>
 
-          {/* Контент */}
+          {/* Контент: Один день */}
           {tab === 0 && (
             <Box>
               <Typography variant="h6" fontWeight="bold" color="primary" mb={2}>
@@ -215,24 +215,25 @@ export default function App() {
                 <Alert severity="info">На сегодня занятий нет</Alert>
               )}
 
-              {!loading && Object.entries(groupedLessons).map(([groupName, groupLessons]) => {
+              {!loading && !error && Object.entries(groupedLessons).map(([groupName, groupLessons]) => {
                 const sorted = [...groupLessons].sort((a, b) => a.start_time.localeCompare(b.start_time));
                 return (
-                <Box key={groupName} mb={4}>
-                  <Typography variant="h6" color="secondary" mb={1}>
-                    {groupName}
-                  </Typography>
-                  <ScheduleView
-                    lessons={sorted}
-                    loading={false}
-                    error={null}
-                    onEdit={(l) => { setEditing(l); setFormOpen(true); }}
-                    onDelete={handleDelete}
-                    isAdmin={isAdmin}
-                    hideGroupColumn={true} // <--- ДОБАВИЛИ ЭТО
-                  />
-                </Box>
-              ))}
+                  <Box key={groupName} mb={4}>
+                    <Typography variant="h6" color="secondary" mb={1}>
+                      {groupName}
+                    </Typography>
+                    <ScheduleView
+                      lessons={sorted}
+                      loading={false}
+                      error={null}
+                      onEdit={(l) => { setEditing(l); setFormOpen(true); }}
+                      onDelete={handleDelete}
+                      isAdmin={isAdmin}
+                      hideGroupColumn={true}
+                    />
+                  </Box>
+                );
+              })}
 
               {isAdmin && (
                 <Button variant="contained" sx={{ mt: 2 }} onClick={() => { setEditing(null); setDate(today()); setFormOpen(true); }}>
@@ -242,6 +243,7 @@ export default function App() {
             </Box>
           )}
 
+          {/* Контент: Неделя */}
           {tab === 1 && (
             <Box>
               {selectedGroupId === null ? (
@@ -318,7 +320,7 @@ export default function App() {
                             onEdit={(l) => { setEditing(l); setFormOpen(true); }}
                             onDelete={handleDelete}
                             isAdmin={isAdmin}
-                            hideGroupColumn={true} // <-- Скрываем колонку "Группа"
+                            hideGroupColumn={true}
                           />
                         </Box>
                       );
